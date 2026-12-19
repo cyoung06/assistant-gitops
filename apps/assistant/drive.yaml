@@ -24,6 +24,8 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: drive-data
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled   # never deleted by Flux: holds the assistant's data
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: manual
