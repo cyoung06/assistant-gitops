@@ -1,5 +1,6 @@
-# Secrets are committed encrypted. Flux decrypts them with the age key in flux-system/sops-age.
+# Secrets are committed encrypted to two keys: syeyoung's own (age1a7kq…) and this repo's (age1c3gp…),
+# whose private half is in the cluster as flux-system/sops-age-assistant (copy: assistant/secrets/).
 creation_rules:
   - path_regex: .*\.sops\.yaml$
     encrypted_regex: ^(data|stringData)$
-    age: age1a7kq5d0ellj6cd245cjzy6mcvhcv7z9fye3v8fzgjd5p37acyacskuc08s
+    age: age1a7kq5d0ellj6cd245cjzy6mcvhcv7z9fye3v8fzgjd5p37acyacskuc08s,age1c3gpspss9jxjdqge79jl0h2muj7wxt2350302aw578w26yev44jsefshat

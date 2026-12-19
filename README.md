@@ -31,9 +31,10 @@ The app: https://assistant.lonk-kelvin.ts.net (tailnet only; there is no login).
 
 ## Secrets
 
-`*.sops.yaml` files are encrypted with age (recipient in `.sops.yaml`). Flux decrypts them with the
-`sops-age` secret in `flux-system`. Keep a copy of the private key somewhere safe; without it the
-secrets can't be read or changed.
+`*.sops.yaml` files are encrypted with age to two recipients (`.sops.yaml`): syeyoung's own key, for
+editing on the Mac, and this repo's own key (`age1c3gp…`), whose private half is only in the cluster
+as `flux-system/sops-age-assistant` (and a copy in the Mac's `assistant/secrets/`). Flux decrypts
+with that one. Adding or replacing a recipient: edit `.sops.yaml`, then `sops updatekeys` each file.
 
 ```sh
 sops apps/assistant/api-secrets.sops.yaml     # view or edit in place
@@ -65,7 +66,7 @@ still installed but have nothing to do.)
 ```sh
 flux get kustomizations
 flux get sources git          # "verified" when the newest commit's signature checks out
-flux reconcile kustomization apps --with-source
+flux reconcile kustomization assistant --with-source
 kubectl -n assistant logs deploy/assistant-api
 ```
 
