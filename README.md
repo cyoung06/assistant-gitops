@@ -33,7 +33,7 @@ The app: https://assistant.lonk-kelvin.ts.net (tailnet only; there is no login).
 
 `*.sops.yaml` files are encrypted with age to two recipients (`.sops.yaml`): syeyoung's own key, for
 editing on the Mac, and this repo's own key (`age1c3gp…`), whose private half is only in the cluster
-as `assistant/sops-age (the tenant's namespace, never flux-system)` (and a copy in the Mac's `assistant/secrets/`). Flux decrypts
+as `assistant/sops-age`, in the tenant's own namespace, never `flux-system` (and a copy in the Mac's `assistant/secrets/`). Flux decrypts
 with that one. Adding or replacing a recipient: edit `.sops.yaml`, then `sops updatekeys` each file.
 
 ```sh
