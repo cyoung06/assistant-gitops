@@ -1,5 +1,5 @@
 # Secrets are committed encrypted to two keys: syeyoung's own (age1a7kq…) and this repo's (age1c3gp…),
-# whose private half is in the cluster as flux-system/sops-age-assistant (copy: assistant/secrets/).
+# whose private half is in the cluster as assistant/sops-age (the tenant's namespace, never flux-system) (copy: assistant/secrets/).
 creation_rules:
   - path_regex: .*\.sops\.yaml$
     encrypted_regex: ^(data|stringData)$
