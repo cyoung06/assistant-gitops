@@ -33,6 +33,8 @@ configMapGenerator:
       - DRIVE_URL=http://drive:8080
       - DRIVE_USERNAME=syeyoung
       - DRIVE_PUBLIC_URL=https://files.lonk-kelvin.ts.net
+      # The public host (Cloudflare tunnel, /api/v1/public/ only): ChatGPT's short-lived links to single files.
+      - DRIVE_LINK_URL=https://assistant.syeyoung.dev
   - name: assistant-web
     literals:
       - API_UPSTREAM=http://assistant-api:8080
