@@ -8,7 +8,7 @@ metadata:
     kustomize.toolkit.fluxcd.io/prune: disabled   # never deleted by Flux: holds the assistant's data
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: local-path
+  storageClassName: zfs
   resources:
     requests:
       storage: 2Gi
@@ -101,8 +101,6 @@ kind: Ingress
 metadata:
   name: dav
   annotations:
-    # Served by the ProxyGroup with static endpoints (tailscale.yaml): direct, not relayed.
-    tailscale.com/proxy-group: assistant
     # Port 80 only redirects to HTTPS; it also lets the service be advertised before its certificate exists.
     tailscale.com/http-redirect: "true"
 spec:

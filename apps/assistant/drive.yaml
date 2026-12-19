@@ -2,24 +2,7 @@
 # Apache httpd (mod_dav). It has locking (DavLockDB), which macOS Finder needs to mount it
 # writable. Clients connect at https://files.lonk-kelvin.ts.net with the user in drive-users;
 # the API reaches it in the cluster as http://drive:8080.
-# On the node's 8 TB disk (/mnt/hdd), not the system disk.
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: assistant-drive
-spec:
-  capacity:
-    storage: 1Ti
-  accessModes: [ReadWriteOnce]
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: manual
-  hostPath:
-    path: /mnt/hdd/assistant-drive
-    type: DirectoryOrCreate
-  claimRef:
-    namespace: assistant
-    name: drive-data
----
+# A volume from the platform's zfs storage class.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -28,11 +11,10 @@ metadata:
     kustomize.toolkit.fluxcd.io/prune: disabled   # never deleted by Flux: holds the assistant's data
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: manual
-  volumeName: assistant-drive
+  storageClassName: zfs
   resources:
     requests:
-      storage: 1Ti
+      storage: 50Gi
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -185,8 +167,6 @@ kind: Ingress
 metadata:
   name: files
   annotations:
-    # Served by the ProxyGroup with static endpoints (tailscale.yaml): direct, not relayed.
-    tailscale.com/proxy-group: assistant
     # Port 80 only redirects to HTTPS; it also lets the service be advertised before its certificate exists.
     tailscale.com/http-redirect: "true"
 spec:
