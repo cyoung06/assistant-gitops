@@ -54,5 +54,5 @@ case "$digest" in sha256:*) ;; *) echo "No digest for $image:$tag." >&2; exit 1 
 sed -i '' "s|image: $image:[^ ]*|image: $image:$tag@$digest|" "apps/assistant/$app.yaml"
 git commit -q -S -m "Deploy $image:$tag" "apps/assistant/$app.yaml"
 git push -q origin main
-flux reconcile kustomization assistant -n flux-system --with-source >/dev/null
+flux reconcile kustomization assistant -n assistant --with-source >/dev/null
 echo "Deployed $image:$tag@$digest"

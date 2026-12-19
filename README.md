@@ -66,7 +66,7 @@ still installed but have nothing to do.)
 ```sh
 flux get kustomizations
 flux get sources git          # "verified" when the newest commit's signature checks out
-flux reconcile kustomization assistant --with-source
+flux reconcile kustomization assistant -n assistant --with-source
 kubectl -n assistant logs deploy/assistant-api
 ```
 
